@@ -1,8 +1,23 @@
-export default function AdminParticipantsPage() {
+import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/auth'
+import { Profile } from '@/types'
+import ParticipantsList from './ParticipantsList'
+
+export default async function AdminParticipantsPage() {
+  await requireAdmin()
+  const supabase = createClient()
+
+  const { data } = await supabase
+    .from('profiles')
+    .select('*')
+    .order('full_name')
+
+  const profiles = (data ?? []) as Profile[]
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-navy-900 mb-4">Participants</h1>
-      <p className="text-slate-500">Searchable list of all participants with notes — built in Phase 4.</p>
+    <div className="flex flex-col gap-6">
+      <h1 className="text-2xl font-bold text-navy-900">Participants</h1>
+      <ParticipantsList profiles={profiles} />
       {/* Future: points/badges column can plug in here (v2) */}
     </div>
   )

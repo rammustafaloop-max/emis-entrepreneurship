@@ -1,6 +1,6 @@
 # PROGRESS
 
-## Status: Phase 3 complete — ready for Phase 4
+## Status: Phase 4 complete — ready for Phase 5
 
 ---
 
@@ -24,7 +24,7 @@
 - [x] Supabase credentials in `.env.local` ✅
 - [x] Schema run in Supabase SQL Editor ✅
 - [x] Ram registered + role set to `admin` ✅
-- [ ] **Kenzo's admin setup on hold** — Supabase email rate limit; steps: register at `/register`, then set `role = 'admin'` in profiles table
+- [ ] **Kenzo's admin setup on hold** — Supabase email rate limit; steps: register at `/register`, then use the Admins page UI to grant admin role
 
 ---
 
@@ -48,11 +48,30 @@
 - [x] **Submissions** — new submission form (title required; problem, solution, target_market, reflection optional); past submissions accordion; visible admin feedback shown inside each submission; refresh after new post
 - [x] **Profile** — edit name, class/grade, bio; profile picture upload to Supabase Storage (`avatars` bucket); cache-busted URL stored to `profiles.profile_picture_url`; 2 MB / JPEG/PNG/WebP limit enforced
 - [x] **Shared UI** — `Textarea` component added; shared `EventCard`, `RoadmapItemCard` in `src/components/shared/`
-- [x] **Storage** — `supabase/storage.sql` — run this once to create the `avatars` bucket with public read + owner-scoped write/delete policies
-- [x] Zero TypeScript errors, clean production build
+- [x] **Storage** — avatars bucket + policies in `schema.sql`
 
-### Still needed before profile pictures work
-- [ ] Run `supabase/storage.sql` in the Supabase SQL Editor (creates the avatars bucket + policies)
+---
+
+## Phase 4 — Admin Interface ✅
+
+- [x] **package.json** — renamed from `emis-temp` to `emis-entrepreneurship`
+- [x] **Dashboard** — stat cards: participant count, total submissions, submissions this week, upcoming events count, new contact messages count; recent contact message list with mailto links
+- [x] **Participants** — searchable list (name or class) of all profiles with role badges; links to individual view; admins and participants shown in separate sections
+- [x] **Participant detail** (`/admin/participants/[id]`) — profile header with photo; tabbed view: Submissions (read-only, full content expanded) + Notes (add/edit/delete, private vs. visible-to-participant toggle); breadcrumb nav
+- [x] **Announcements** — create/edit (title, content, is_public toggle, is_pinned toggle); pin/unpin toggle button; delete with two-click confirm; pinned items sorted first
+- [x] **Events** — create/edit (all fields: type, date, time, location, description, full guest speaker section); speaker photo upload to Supabase `speakers` bucket OR URL paste; delete; upcoming/past sections
+- [x] **Roadmap** — create/edit (title, description, status, target date); up/down buttons for reordering (`order_index` swap); delete with two-click confirm
+- [x] **Submissions** — searchable list of all submissions with participant name; expand/collapse per item; "Mark reviewed" / "Unmark" toggle; reviewed count displayed; link to participant profile
+- [x] **Discussion** — searchable list of all comments with announcement context, author, date; delete with two-click confirm
+- [x] **Admin management** — list current admins with "You" badge; add by email (uses `get_profile_id_by_email` RPC function); remove with two-click confirm; cannot remove yourself
+- [x] **Handover Notes** — create/edit/delete own notes; all admin notes visible (oldest admin can see newest admin's notes); timestamps show "Updated" if edited
+- [x] **SQL additions** — `supabase/phase4.sql` contains: `get_profile_id_by_email` function + `speakers` bucket + 4 storage policies; all appended to `schema.sql` for fresh setups
+- [x] Zero TypeScript errors, clean production build (27 routes)
+
+### Still needed before Phase 4 features fully work
+
+- [ ] **Run `supabase/phase4.sql`** in the Supabase SQL Editor — creates the `speakers` bucket and the `get_profile_id_by_email` RPC function
+- [ ] **Run `supabase/storage.sql`** (or the storage section in `schema.sql`) if the `avatars` bucket hasn't been created yet
 
 ---
 
@@ -60,9 +79,9 @@
 
 - EMIS brand colors or logo? (currently navy + amber — revisit in Phase 5)
 - Vercel account + GitHub remote? (needed for Phase 5 deploy)
-- Kenzo admin setup (see Phase 1 note)
+- Kenzo admin setup — once Kenzo registers, use Admin → Admin Management → "Grant admin access" to promote them
+- Node.js upgrade: `@supabase/supabase-js` warns about Node <22 (non-breaking; no action needed until Vercel deploy)
 
 ---
 
-## Phase 4 — Admin Interface (not started)
 ## Phase 5 — Polish & Deploy (not started)

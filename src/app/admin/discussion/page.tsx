@@ -1,8 +1,28 @@
-export default function AdminDiscussionPage() {
+import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/auth'
+import { AnnouncementComment, Profile } from '@/types'
+import DiscussionAdmin from './DiscussionAdmin'
+
+interface CommentWithDetails extends Omit<AnnouncementComment, 'author'> {
+  author: Pick<Profile, 'full_name'>
+  announcement: { title: string }
+}
+
+export default async function AdminDiscussionPage() {
+  await requireAdmin()
+  const supabase = createClient()
+
+  const { data } = await supabase
+    .from('announcement_comments')
+    .select('*, author:profiles!author_id(full_name), announcement:announcements!announcement_id(title)')
+    .order('created_at', { ascending: false })
+
+  const comments = (data ?? []) as unknown as CommentWithDetails[]
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-navy-900 mb-4">Discussion</h1>
-      <p className="text-slate-500">Moderate comments across all announcements — built in Phase 4.</p>
+    <div className="flex flex-col gap-6">
+      <h1 className="text-2xl font-bold text-navy-900">Discussion</h1>
+      <DiscussionAdmin comments={comments} />
     </div>
   )
 }

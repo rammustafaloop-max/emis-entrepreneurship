@@ -1,9 +1,23 @@
-export default function AdminEventsPage() {
+import { createClient } from '@/lib/supabase/server'
+import { requireAdmin } from '@/lib/auth'
+import { Event, Profile } from '@/types'
+import EventsAdmin from './EventsAdmin'
+
+export default async function AdminEventsPage() {
+  const adminProfile = await requireAdmin()
+  const supabase = createClient()
+
+  const { data } = await supabase
+    .from('events')
+    .select('*')
+    .order('event_date', { ascending: false })
+
+  const events = (data ?? []) as Event[]
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-navy-900 mb-4">Events</h1>
-      <p className="text-slate-500">Create, edit, and delete events including guest speaker details — built in Phase 4.</p>
-      {/* Future: guest_speaker_photo_url uses Storage bucket — upload UI goes here */}
+    <div className="flex flex-col gap-6">
+      <h1 className="text-2xl font-bold text-navy-900">Events</h1>
+      <EventsAdmin events={events} adminProfile={adminProfile as Profile} />
       {/* Future: event_waitlist can attach here (v2) */}
     </div>
   )
