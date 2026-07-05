@@ -67,6 +67,47 @@ There is one `role` field on the `profiles` table: `'participant'` (default) or 
 3. Copy the **Project URL**, **anon / public key**, and **service_role key** into `.env.local`
 4. Go to **SQL Editor**, paste `supabase/schema.sql`, and click Run
 
+## Deploying to Vercel
+
+### 1. Push to GitHub
+
+```bash
+git init              # if not already a git repo
+git add .
+git commit -m "initial commit"
+gh repo create emis-entrepreneurship --private --source=. --push
+# or: create on github.com, then git remote add origin <url> && git push -u origin main
+```
+
+### 2. Connect to Vercel
+
+1. Go to vercel.com → **Add New Project** → Import your GitHub repo
+2. Framework preset: **Next.js** (auto-detected)
+3. Click **Deploy** — the first build will fail because env vars aren't set yet
+
+### 3. Add environment variables
+
+In Vercel → Project → **Settings → Environment Variables**, add:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service role key (server-only) |
+| `NEXT_PUBLIC_SITE_URL` | **The Vercel production URL** (e.g. `https://emis-entrepreneurship.vercel.app`) |
+
+> **Important:** `NEXT_PUBLIC_SITE_URL` should be set to the real Vercel URL — Vercel assigns it after the first deploy. Update this variable once you know your domain.
+
+### 4. Redeploy
+
+After adding env vars, go to **Deployments** and click **Redeploy** on the latest deployment.
+
+### 5. Custom domain (optional)
+
+In Vercel → Project → **Settings → Domains**, add your custom domain and follow the DNS instructions. Update `NEXT_PUBLIC_SITE_URL` to the new domain and redeploy.
+
+---
+
 ## Future Features (v2+)
 
 All of these have an obvious extension point in the codebase — they didn't ship in v1 to keep scope manageable.

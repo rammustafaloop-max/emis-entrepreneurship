@@ -17,6 +17,7 @@ export interface Profile {
   bio: string | null
   created_at: string
   // Future: team_id can be added here for team formation (v2)
+  // Future: points or badge_ids can be added here for a gamification/badges system (v2)
 }
 
 export interface Announcement {
@@ -38,6 +39,7 @@ export interface AnnouncementComment {
   content: string
   created_at: string
   author?: Profile
+  // Future: upvotes field + votes join table can be added here for peer voting on ideas (v2)
 }
 
 export interface Event {
@@ -54,6 +56,7 @@ export interface Event {
   created_by: string
   created_at: string
   updated_at: string
+  // Future: capacity + waitlist_enabled fields can be added here for event waitlists (v2)
 }
 
 export interface RoadmapItem {
@@ -80,6 +83,7 @@ export interface Submission {
   created_at: string
   updated_at: string
   // Future: file upload support can attach here (v2)
+  // Future: certificate_url can be stored here once PDF certificate generation is added (v2)
   participant?: Profile
 }
 

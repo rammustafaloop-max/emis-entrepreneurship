@@ -38,6 +38,7 @@ export default function SubmissionsAdmin({ submissions: initial }: Props) {
       )
     : items
 
+  // Future: send an email notification to the participant when their submission is marked reviewed (v2)
   async function handleToggleStatus(s: SubmissionWithParticipant) {
     setTogglingId(s.id)
     const newStatus: SubmissionStatus = s.status === 'submitted' ? 'reviewed' : 'submitted'

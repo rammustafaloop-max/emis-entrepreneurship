@@ -1,6 +1,6 @@
 # PROGRESS
 
-## Status: Phase 4 complete — ready for Phase 5
+## Status: All phases complete ✅
 
 ---
 
@@ -84,4 +84,23 @@
 
 ---
 
-## Phase 5 — Polish & Deploy (not started)
+## Phase 5 — Polish & Deploy ✅
+
+- [x] **Mobile nav — PublicNav** — hamburger menu (`sm:hidden`), dropdown with all links + Sign in; logo links to `/`
+- [x] **Mobile nav — ParticipantNav** — hamburger menu with 6 links + Sign out form; logo links to `/participant/dashboard`
+- [x] **Mobile nav — AdminNav** — hamburger menu (`lg:hidden`, 2-column grid for 9 links) + Sign out; logo links to `/admin/dashboard`
+- [x] **Loading boundaries** — `src/app/participant/loading.tsx` and `src/app/admin/loading.tsx` (spinner + "Loading…" centered)
+- [x] **Error boundaries** — `src/app/participant/error.tsx` and `src/app/admin/error.tsx` (error message + "Try again" reset button)
+- [x] **`// Future:` comments** — all §9 deferred v2 features annotated at natural extension points:
+  - Points/badges → `Profile` interface
+  - Certificates → `Submission` interface
+  - Team formation → `Profile` interface (pre-existing)
+  - Peer voting → `AnnouncementComment` interface
+  - Email notifications → `SubmissionsAdmin` mark-reviewed hook
+  - Analytics dashboards → `admin/dashboard/page.tsx`
+  - Event waitlists → `Event` interface
+  - Resources library → `participant/layout.tsx`
+  - Real-time chat → `participant/layout.tsx`
+  - File uploads → `Submission` interface (pre-existing)
+- [x] **README deploy guide** — GitHub → Vercel step-by-step; env vars table; note to update `NEXT_PUBLIC_SITE_URL` after first deploy
+- [x] **Clean production build** — 27 routes, zero TypeScript errors

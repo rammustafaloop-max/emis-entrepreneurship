@@ -36,6 +36,7 @@ export default async function AdminDashboardPage() {
     { label: 'Messages', value: newMessages ?? 0, sub: 'awaiting reply', alert: (newMessages ?? 0) > 0 },
   ]
 
+  // Future: aggregate submission + event stats into a richer analytics dashboard with charts (v2)
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-bold text-navy-900">Admin Dashboard</h1>
