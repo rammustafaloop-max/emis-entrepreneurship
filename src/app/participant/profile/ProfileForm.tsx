@@ -47,12 +47,13 @@ export default function ProfileForm({ profile: initial }: Props) {
     }
 
     const { data: { publicUrl } } = supabase.storage.from('avatars').getPublicUrl(path)
-    // Bust the cache by appending a timestamp
-    const bustUrl = `${publicUrl}?t=${Date.now()}`
-    setAvatarUrl(bustUrl)
 
-    // Persist to profile
-    await (supabase.from('profiles') as any).update({ profile_picture_url: bustUrl }).eq('id', initial.id) // eslint-disable-line @typescript-eslint/no-explicit-any
+    // Store the canonical public URL (no cache-buster) so the DB value is always clean.
+    await (supabase.from('profiles') as any).update({ profile_picture_url: publicUrl }).eq('id', initial.id) // eslint-disable-line @typescript-eslint/no-explicit-any
+
+    // Append a timestamp only to the local display state so the browser doesn't
+    // serve a stale version of the old avatar from its cache.
+    setAvatarUrl(`${publicUrl}?t=${Date.now()}`)
     setUploading(false)
   }
 
